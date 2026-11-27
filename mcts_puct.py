@@ -215,7 +215,7 @@ def threat_prior(state, empty, windows, incidence):
     their_n = np.minimum(theirs[windows].sum(axis=1).astype(int), 4)
     attack = np.where(their_n == 0, THREAT_WEIGHTS[my_n], 0.0)
     defend = np.where(my_n == 0, THREAT_WEIGHTS[their_n], 0.0)
-    score = (attack + DEFENCE_WEIGHT * defend) @ incidence
+    score = (attack + DEFENCE_WEIGHTS * defend) @ incidence
     w = (score * empty) ** PRIOR_ALPHA
     uniform = empty / empty.sum()
     return (1 - PRIOR_EPS) * w / w.sum() + PRIOR_EPS * uniform
